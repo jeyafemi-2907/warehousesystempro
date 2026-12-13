@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WarehousePro - Warehouse Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Login / Register -->
+<div id="auth" class="auth" hidden>
+  <form id="authForm" class="card auth-box">
+    <h1>🏗️ WarehousePro</h1>
+    <div class="tabs"><button type="button" class="on" data-mode="login">Log in</button><button type="button" data-mode="register">Register</button></div>
+    <label id="nameRow" hidden>Full name<input name="name"></label>
+    <label>Email<input name="email" type="email" required></label>
+    <label>Password<input name="pw" type="password" minlength="6" required></label>
+    <button class="btn" id="authBtn">Log in</button>
+    <p class="hint">Demo account: admin@warehouse.com / admin123</p>
+    <p class="err" id="authErr"></p>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">🏗️ WarehousePro</div>
+    <a href="#dashboard" data-p="dashboard"><i class="fa-solid fa-chart-pie"></i>Dashboard</a>
+    <a href="#products" data-p="products"><i class="fa-solid fa-box"></i>Products</a>
+    <a href="#stock" data-p="stock"><i class="fa-solid fa-layer-group"></i>Stock</a>
+    <a href="#incoming" data-p="incoming"><i class="fa-solid fa-truck-ramp-box"></i>Incoming</a>
+    <a href="#outgoing" data-p="outgoing"><i class="fa-solid fa-truck-fast"></i>Outgoing</a>
+    <a href="#locations" data-p="locations"><i class="fa-solid fa-location-dot"></i>Locations</a>
+    <a href="#reports" data-p="reports"><i class="fa-solid fa-file-lines"></i>Reports</a>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <button class="icon" id="menu" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+      <h2 id="title"></h2>
+      <input id="search" type="search" placeholder="Search this page">
+      <button class="icon" id="theme" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <span id="who" class="who"></span>
+      <button class="btn ghost" id="logout">Log out</button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="modal" class="modal" hidden></div>
+<div id="toast" class="toast" hidden></div>
+<script src="script.js"></script>
+</body>
+</html>
